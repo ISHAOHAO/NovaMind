@@ -156,8 +156,8 @@ importers:
         specifier: ^11.0.4
         version: 11.1.1
       ws:
-        specifier: ^8.20.1
-        version: 8.20.1
+        specifier: ^8.23.4
+        version: 8.23.4
       xlsx:
         specifier: ^0.18.5
         version: 0.18.5
@@ -2290,8 +2290,8 @@ packages:
     resolution: {integrity: sha512-OELeY0Q61OXpdUfTp+oweA/vtLVg5VDOXh+3he3PNzLGG/y0oylSOC1xRVj0+l4vQ3tj/bB1HVHv1ocXkQceFA==}
     engines: {node: '>=0.8'}
 
-  ws@8.20.1:
-    resolution: {integrity: sha512-It4dO0K5v//JtTXuPkfEOaI3uUN87iYPnqo/ZzqCoG3g8uhA66QUMs/SrM0YK7/NAu+r4LMh/9dq2A7k+rHs+w==}
+  ws@8.23.4:
+    resolution: {integrity: sha512-fCvBW950sCPQdxt9hnxMvBNfEuoVX+yoX47AfFV1lrNkH2UVa51ek9M44MbNYqJ8yL6akB3JNdzSYGjeDv3DMw==}
     engines: {node: '>=10.0.0'}
     peerDependencies:
       bufferutil: ^4.0.1
@@ -4258,7 +4258,7 @@ snapshots:
 
   word@0.3.0: {}
 
-  ws@8.20.1: {}
+  ws@8.23.4: {}
 
   xlsx@0.18.5:
     dependencies:
