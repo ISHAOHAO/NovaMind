@@ -17,22 +17,10 @@ jobs:
       max-parallel: 4
       matrix:
         include:
-          - name: baseline
-            sha: 75309af977ec95a9cd56a1df5850b8487ce447ea
-          - name: pr-2
-            sha: 2c24581b4feea3f03bc88914bf139280626ddf0f
-          - name: pr-5
-            sha: 2a437a4927ab84f993d1bf9c8ce6232db1612f3f
-          - name: pr-6
-            sha: f908b2d36c3271902e5372e0ec8b10de120dec7d
-          - name: pr-7
-            sha: 32ab8c517c3f4efb64708a85a89c33d573b73982
-          - name: pr-8
-            sha: 734668633b8076d7ab8f8b7465fe4329f8ff5ce7
-          - name: pr-9
-            sha: 9ea11694118542f501bd8e878bc69663ccc926d9
-          - name: pr-10
-            sha: ba39f91564984e254c36544f6ccc08f04b407748
+          - name: pr-11
+            sha: 5ffd4e42a4151fc5d2b7492a910b048c2a6edf86
+          - name: pr-2-combined
+            sha: d887868d64d35ea57c855e0f350f3aa82e5d6fd3
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
