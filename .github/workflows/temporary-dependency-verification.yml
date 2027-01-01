@@ -17,10 +17,8 @@ jobs:
       max-parallel: 4
       matrix:
         include:
-          - name: pr-11
-            sha: 5ffd4e42a4151fc5d2b7492a910b048c2a6edf86
-          - name: pr-2-combined
-            sha: d887868d64d35ea57c855e0f350f3aa82e5d6fd3
+          - name: pr-6-combined
+            sha: be43f15c2d8ed7947b9587101a4378226a09d1a9
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
