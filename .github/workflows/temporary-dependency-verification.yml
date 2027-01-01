@@ -1,0 +1,64 @@
+name: Temporary dependency verification
+on:
+  push:
+    branches:
+      - security/novamind-deps-verify-20270101
+    paths:
+      - .github/workflows/temporary-dependency-verification.yml
+permissions:
+  contents: read
+jobs:
+  verify:
+    name: ${{ matrix.name }} (Node 22)
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    strategy:
+      fail-fast: false
+      max-parallel: 4
+      matrix:
+        include:
+          - name: baseline
+            sha: 75309af977ec95a9cd56a1df5850b8487ce447ea
+          - name: pr-2
+            sha: 2c24581b4feea3f03bc88914bf139280626ddf0f
+          - name: pr-5
+            sha: 2a437a4927ab84f993d1bf9c8ce6232db1612f3f
+          - name: pr-6
+            sha: f908b2d36c3271902e5372e0ec8b10de120dec7d
+          - name: pr-7
+            sha: 32ab8c517c3f4efb64708a85a89c33d573b73982
+          - name: pr-8
+            sha: 734668633b8076d7ab8f8b7465fe4329f8ff5ce7
+          - name: pr-9
+            sha: 9ea11694118542f501bd8e878bc69663ccc926d9
+          - name: pr-10
+            sha: ba39f91564984e254c36544f6ccc08f04b407748
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ matrix.sha }}
+          persist-credentials: false
+          submodules: false
+      - name: Confirm reviewed commit
+        env:
+          EXPECTED_SHA: ${{ matrix.sha }}
+        run: test "$(git rev-parse HEAD)" = "$EXPECTED_SHA"
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '22'
+          registry-url: https://registry.npmjs.org
+      - name: Frozen npm install, lifecycle scripts disabled
+        run: |
+          set -euo pipefail
+          mkdir -m 700 "$RUNNER_TEMP/novamind-home"
+          env -i PATH="$PATH" HOME="$RUNNER_TEMP/novamind-home" CI=true NPM_CONFIG_AUDIT=false npm ci --ignore-scripts --no-audit --no-fund
+      - name: Existing build entrypoint (no production credentials)
+        run: |
+          set -euo pipefail
+          env -i PATH="$PATH" HOME="$RUNNER_TEMP/novamind-home" CI=true NEXT_TELEMETRY_DISABLED=1 DATABASE_URL=postgresql://dummy:dummy@localhost:5432/dummy npx --no-install prisma generate
+          env -i PATH="$PATH" HOME="$RUNNER_TEMP/novamind-home" CI=true NEXT_TELEMETRY_DISABLED=1 DATABASE_URL=postgresql://dummy:dummy@localhost:5432/dummy npm run build
+      - name: Frozen pnpm lockfile consistency
+        run: |
+          set -euo pipefail
+          env -i PATH="$PATH" HOME="$RUNNER_TEMP/novamind-home" CI=true corepack pnpm@9.15.9 install --lockfile-only --frozen-lockfile --ignore-scripts
+          git diff --exit-code -- package-lock.json pnpm-lock.yaml package.json
